@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medya İndirici Pro - Ultimate Studio</title>
+    <style>
+        :root {
+            --bg-dark: #071318;
+            --bg-panel: #0d1e25;
+            --bg-card: #11262f;
+            --border-color: #1c3d4a;
+            --accent-cyan: #00e5ff;
+            --accent-cyan-hover: #33ecff;
+            --accent-teal: #00bfa5;
+            --text-main: #ffffff;
+            --text-muted: #8faab5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            background-image: radial-gradient(circle at 50% 0%, #10323e 0%, #071318 65%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Üst Menü (Navbar) */
+        header {
+            background-color: rgba(13, 30, 37, 0.9);
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-icon {
+            color: var(--accent-cyan);
+            font-size: 24px;
+        }
+
+        .logo span {
+            color: var(--accent-cyan);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-cyan);
+        }
+
+        .lang-badge {
+            display: flex;
+            gap: 5px;
+            background: var(--bg-dark);
+            padding: 4px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        .lang-badge span {
+            padding: 4px 10px;
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .lang-badge .active {
+            background-color: var(--accent-teal);
+            color: #041014;
+        }
+
+        /* Ana Tanıtım Alanı (Hero) */
+        .hero {
+            text-align: center;
+            padding: 75px 20px 65px;
+            position: relative;
+        }
+
+        .studio-tag {
+            display: inline-block;
+            background-color: rgba(0, 229, 255, 0.1);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            color: var(--accent-cyan);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 20px;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: 46px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 span {
+            color: var(--accent-cyan);
+            text-shadow: 0 0 25px rgba(0, 229, 255, 0.4);
+        }
+
+        .hero .subtitle {
+            font-size: 20px;
+            font-weight: 600;
+            color: #d0e3ea;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: 0 auto 30px;
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text-muted);
+        }
+
+        /* Neon Turkuaz İndirme Butonu */
+        .btn-download {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(90deg, #00d2ff 0%, #00e5ff 100%);
+            color: #03151a;
+            font-size: 19px;
+            font-weight: 800;
+            text-decoration: none;
+            padding: 18px 55px;
+            border-radius: 8px;
+            box-shadow: 0 0 25px rgba(0, 229, 255, 0.45);
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-download:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(90deg, #33e0ff 0%, #66f0ff 100%);
+            box-shadow: 0 0 35px rgba(0, 229, 255, 0.7);
+        }
+
+        .version-info {
+            display: block;
+            margin-top: 14px;
+            font-size: 13px;
+            color: var(--accent-teal);
+            font-weight: 600;
+        }
+
+        /* Program Özellik Kartları */
+        .features {
+            padding: 40px 20px 80px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-card {
+            background-color: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 28px;
+            transition: border-color 0.2s, transform 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            border-color: var(--accent-cyan);
+            transform: translateY(-4px);
+        }
+
+        .feature-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .feature-icon {
+            width: 46px;
+            height: 46px;
+            background-color: rgba(0, 229, 255, 0.1);
+            border: 1px solid rgba(0, 229, 255, 0.25);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: var(--accent-cyan);
+        }
+
+        .feature-card h3 {
+            color: var(--text-main);
+            font-size: 17px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-muted);
+        }
+
+        /* Ekstra Özellik Şeridi (Stüdyo & Otomasyon) */
+        .studio-box {
+            margin-top: 30px;
+            background-color: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .studio-text h4 {
+            color: var(--accent-cyan);
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .studio-text p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .badge {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: #d0e3ea;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* Alt Bilgi (Footer) */
+        footer {
+            background-color: #050e12;
+            border-top: 1px solid var(--border-color);
+            padding: 25px 20px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .footer-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .studio-brand {
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: 1px;
+        }
+
+        .studio-brand span {
+            color: var(--accent-cyan);
+        }
+
+        /* Mobil Uyum */
+        @media (max-width: 650px) {
+            .hero h1 { font-size: 32px; }
+            .hero .subtitle { font-size: 16px; }
+            .btn-download { padding: 15px 35px; font-size: 16px; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Üst Menü -->
+    <header>
+        <div class="container nav-wrapper">
+            <a href="#" class="logo">
+                <span class="logo-icon">⚡</span>
+                MEDYA İNDİRİCİ <span>PRO</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#ozellikler">Özellikler</a></li>
+                <li><a href="#studyo">Stüdyo & Otomasyon</a></li>
+                <li><a href="#indir">İndir</a></li>
+            </ul>
+            <div class="lang-badge">
+                <span class="active">TR</span>
+                <span>EN</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Ana Tanıtım Alanı -->
+    <section class="hero" id="indir">
+        <div class="container">
+            <div class="studio-tag">Ultimate Studio • v1.0</div>
+            <h1>MEDYA İNDİRİCİ <span>PRO</span></h1>
+            <div class="subtitle">TARAYICI DÜZEYİNDE İNDİRME</div>
+            <p>
+                YouTube, TikTok, Instagram ve X içeriklerini tek tıkla yakalayın. 
+                Dahili oynatıcı, çevrimdışı medya dönüştürücü ve gelişmiş otomasyon araçlarıyla tam kontrol sağlayın.
+            </p>
+            
+            <!-- Programınızın kurulum dosyası linkini href="" içine yazın -->
+            <a href="https://dosya.co/nbm2nx1lapuy/MedyaIndirici.exe.html" class="btn-download">⚡ ÜCRETSİZ İNDİR (v1.0)</a>
+            <span class="version-info">● Windows 10 / 11 Uyumlu • Süresiz Lisans Desteği</span>
+        </div>
+    </section>
+
+    <!-- Özellik Kartları -->
+    <section class="features" id="ozellikler">
+        <div class="container">
+            <div class="features-grid">
+                
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Hızlı İndirme</h3>
+                    </div>
+                    <p>Tarayıcıda açık olan içerikleri anında algılayın ("Çalanı İndir") veya bağlantıyı yapıştırarak yüksek hızda MP3 ve MP4 formatında kaydedin.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">🌐</div>
+                        <h3>Çoklu Platform Desteği</h3>
+                    </div>
+                    <p>YouTube, TikTok, Instagram ve X (Twitter) üzerinden tekli videoları, oynatma listelerini ve altyazıları (.srt) sorunsuzca indirin.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">🎛️</div>
+                        <h3>Gelişmiş Medya Dönüştürücü</h3>
+                    </div>
+                    <p>Offline Medya Stüdyo ile bilgisayarınızdaki dosyaları MP3, MP4 veya 30 saniyelik zil sesine dönüştürün, kesin ve ses seviyesini güçlendirin.</p>
+                </div>
+
+            </div>
+
+            <!-- Stüdyo & Otomasyon Alanı -->
+            <div class="studio-box" id="studyo">
+                <div class="studio-text">
+                    <h4>Stüdyo & Akıllı Otomasyon Özellikleri</h4>
+                    <p>Program içerisindeki yerleşik araçlarla indirme işlemlerinizi tamamen otomatikleştirin.</p>
+                </div>
+                <div class="badges">
+                    <span class="badge">🔗 Oto Link Yakala</span>
+                    <span class="badge">📑 Playlist Modu</span>
+                    <span class="badge">📝 Altyazı İndir (.srt)</span>
+                    <span class="badge">🔊 Ses Yükselt (+6 dB)</span>
+                    <span class="badge">▶️ Dahili Oynatıcı</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Alt Bilgi -->
+    <footer>
+        <div class="container footer-wrapper">
+            <div class="studio-brand">ULTIMATE <span>STUDIO</span></div>
+            <p>&copy; 2026 Medya İndirici Pro v1.0. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
